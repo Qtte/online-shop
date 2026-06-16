@@ -1,0 +1,14 @@
+*.log
+*.md
+tmp/
+*.args
+
+.idea/
+**/.idea/
+*.iml
+
+target/
+**/target/
+
+node_modules/
+dist/
