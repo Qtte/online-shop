@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.AddressMapper">
+
+    <select id="list" parameterType="com.sky.entity.AddressBook" resultType="com.sky.entity.AddressBook">
+        select * from address
+        <where>
+            <if test="userId != null">
+                and user_id = #{userId}
+            </if>
+            <if test="phone != null">
+                and phone = #{phone}
+            </if>
+        </where>
+    </select>
+
+    <update id="update" parameterType="addressBook">
+        update address
+        <set>
+            <if test="consignee != null">
+                consignee = #{consignee},
+            </if>
+            <if test="phone != null">
+                phone = #{phone},
+            </if>
+            <if test="province_name != null">
+                province_name = #{provinceName},
+            </if>
+            <if test="city_name != null">
+                city_name = #{cityName},
+            </if>
+            <if test="district_name != null">
+                district_name = #{districtName},
+            </if>
+            <if test="detail != null">
+                detail = #{detail},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="updateByIdAndUserId" parameterType="addressBook">
+        update address
+        <set>
+            <if test="consignee != null">
+                consignee = #{consignee},
+            </if>
+            <if test="phone != null">
+                phone = #{phone},
+            </if>
+            <if test="province_name != null">
+                province_name = #{provinceName},
+            </if>
+            <if test="city_name != null">
+                city_name = #{cityName},
+            </if>
+            <if test="district_name != null">
+                district_name = #{districtName},
+            </if>
+            <if test="detail != null">
+                detail = #{detail},
+            </if>
+        </set>
+        where id = #{id}
+        and user_id = #{userId}
+    </update>
+
+</mapper>

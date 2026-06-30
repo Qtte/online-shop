@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.OrderStatusLogMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO order_status_log (order_id, old_status, new_status, operator_type, operator_id, remark, create_time)
+        VALUES (#{orderId}, #{oldStatus}, #{newStatus}, #{operatorType}, #{operatorId}, #{remark}, #{createTime})
+    </insert>
+
+</mapper>

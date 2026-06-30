@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.OrderMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into `order`(user_id, address_id, order_time,
+                          amount, phone, consignee, number, status, idempotent_key)
+        VALUES (#{userId}, #{addressId}, #{orderTime},
+                #{amount}, #{phone}, #{consignee}, #{number}, #{status}, #{idempotentKey})
+    </insert>
+    <select id="getByUserId" resultType="com.sky.vo.OrderSubmitVO">
+        select id, user_id, address_id, order_time, amount, phone, consignee, number, status
+        from `order`
+        <where>
+            <if test="userId != null">
+                user_id = #{userId}
+            </if>
+        </where>
+    </select>
+</mapper>
